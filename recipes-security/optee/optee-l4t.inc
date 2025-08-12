@@ -3,7 +3,7 @@ COMPATIBLE_MACHINE = "(tegra)"
 TEGRA_SRC_SUBARCHIVE = "Linux_for_Tegra/source/public/nvidia-jetson-optee-source.tbz2"
 
 inherit l4t_bsp python3native
-require recipes-bsp/tegra-sources/tegra-sources-${L4T_VERSION}.inc
+require recipes-bsp/tegra-sources/tegra-sources-35.6.0.inc
 
 DEPENDS = "python3-pyelftools-native python3-cryptography-native standalone-mm-optee-tegra"
 # python3-cryptography needs the legacy provider, so set OPENSSL_MODULES to the

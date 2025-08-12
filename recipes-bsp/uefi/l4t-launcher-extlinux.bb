@@ -8,7 +8,7 @@ DEPENDS = "tegra-flashtools-native dtc-native"
 
 TEGRA_UEFI_SIGNING_CLASS ??= "tegra-uefi-signing"
 
-inherit l4t-extlinux-config kernel-artifact-names ${TEGRA_UEFI_SIGNING_CLASS}
+inherit l4t-extlinux-config kernel-artifact-names python3native ${TEGRA_UEFI_SIGNING_CLASS}
 
 KERNEL_ARGS ??= ""
 DTBFILE ?= "${@os.path.basename(d.getVar('KERNEL_DEVICETREE').split()[0])}"
@@ -69,7 +69,7 @@ sign_extlinux_files() {
 do_sign_files() {
     local files_to_sign="extlinux.conf"
     if [ -n "${UBOOT_EXTLINUX_FDT}" ]; then
-        files_to_sign="${DTBFILE}"
+        files_to_sign="$files_to_sign ${DTBFILE}"
     fi
     if [ -n "${INITRAMFS_IMAGE}" -a "${INITRAMFS_IMAGE_BUNDLE}" != "1" ]; then
         files_to_sign="$files_to_sign initrd"

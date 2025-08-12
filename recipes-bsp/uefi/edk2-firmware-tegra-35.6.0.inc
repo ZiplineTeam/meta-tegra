@@ -1,5 +1,5 @@
 require edk2-firmware.inc
-require edk2-firmware-core-tegra-35.4.1.inc
+require edk2-firmware-core-tegra-35.6.0.inc
 require conf/image-uefi.conf
 
 LICENSE .= " & Proprietary"
@@ -10,14 +10,14 @@ LIC_FILES_CHKSUM += "file://../edk2-nvidia-non-osi/Silicon/NVIDIA/Drivers/NvGopD
 
 DEPENDS += "dtc-native"
 
-EDK2_PLATFORMS_SRC_URI = "git://github.com/NVIDIA/edk2-platforms.git;protocol=https;branch=r35.4.1-upstream-20220830-updates"
-EDK2_NVIDIA_SRC_URI = "git://github.com/NVIDIA/edk2-nvidia.git;protocol=https;branch=r35.4.1-updates"
-EDK2_NONOSI_SRC_URI = "git://github.com/NVIDIA/edk2-non-osi.git;protocol=https;branch=main-upstream-20220830"
-EDK2_NVIDIA_NONOSI_SRC_URI = "git://github.com/NVIDIA/edk2-nvidia-non-osi.git;protocol=https;branch=r35.4.1-updates"
+EDK2_PLATFORMS_SRC_URI = "git://github.com/NVIDIA/edk2-platforms.git;protocol=https;branch=r35.6.0-upstream-20220830-updates"
+EDK2_NVIDIA_SRC_URI = "git://github.com/NVIDIA/edk2-nvidia.git;protocol=https;branch=r35.6.0-updates"
+EDK2_NONOSI_SRC_URI = "git://github.com/NVIDIA/edk2-non-osi.git;protocol=https;branch=r35.6.0-upstream-20220830-updates"
+EDK2_NVIDIA_NONOSI_SRC_URI = "git://github.com/NVIDIA/edk2-nvidia-non-osi.git;protocol=https;branch=r35.6.0-updates"
 
 SRCREV_edk2-non-osi = "61662e8596dd9a64e3372f9a3ba6622d2628607c"
-SRCREV_edk2-nvidia = "8444db349648a77ed8e2e3047a93004c9cadb2d3"
-SRCREV_edk2-nvidia-non-osi = "b1a1a1ce9651261b0b47acceed9e3243b9baeda8"
+SRCREV_edk2-nvidia = "c101ba515b2737fb78d8929c2852f5c8f9607330"
+SRCREV_edk2-nvidia-non-osi = "3a123f53db225accabca01889d97fe2db43aceeb"
 SRCREV_edk2-platforms = "3c3b1168017073c2bb2d97336c5929ebae805be1"
 
 SRC_URI += "\
@@ -30,12 +30,14 @@ SRC_URI += "\
 SRCREV_FORMAT = "edk2_edk2-platforms_edk2-non-osi_edk2-nvidia_edk2-nvidia-non-osi"
 
 # edk2-nvidia
-SRC_URI += "file://0001-Disable-outline-atomics-in-eqos-driver.patch;patchdir=../edk2-nvidia"
 SRC_URI += "file://0002-Fix-RCM-boot-detection.patch;patchdir=../edk2-nvidia"
 SRC_URI += "file://0003-L4TLauncher-allow-for-empty-missing-APPEND-line-in-e.patch;patchdir=../edk2-nvidia"
 
 # edk2
 SRC_URI += "file://0001-Use-bfd-linker.patch;patchdir=../edk2"
+
+# edk2-platforms
+SRC_URI += "file://0004-Ext4Pkg-Advertise-CSUM_SEED-as-supported.patch;patchdir=../edk2-platforms"
 
 S = "${WORKDIR}/edk2-tegra/edk2"
 

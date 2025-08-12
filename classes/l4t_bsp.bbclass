@@ -27,3 +27,6 @@ def l4t_release_dir(d):
 
 L4T_URI_BASE ?= "https://developer.download.nvidia.com/embedded/L4T/${@l4t_release_dir(d)}/${L4T_BSP_NAME}"
 L4T_OVERLAY_URI_BASE ?= "https://developer.download.nvidia.com/embedded/L4T/${@l4t_release_dir(d)}"
+
+L4T_JP514_URI_BASE = "https://developer.download.nvidia.com/embedded/L4T/r35_Release_v6.0/${L4T_BSP_NAME}"
+L4T_JP514_VERSION = "35.6.0"
