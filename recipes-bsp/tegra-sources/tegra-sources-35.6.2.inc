@@ -1,6 +1,6 @@
 L4T_BSP_NAME = "${L4T_SRCS_NAME}"
 SRC_URI = "${L4T_JP514_URI_BASE}/public_sources.tbz2;downloadfilename=${L4T_BSP_PREFIX}-public_sources-${L4T_JP514_VERSION}.tbz2"
-SRC_URI[sha256sum] = "0b1d3077c3ca3487ae5b9cd66da9a611e1fb30097123265d9453d9975aee8b89"
+SRC_URI[sha256sum] = "9e17f303952db7240941b4858a8bffb79effe04a2fab981921b21aa335f1dfd2"
 
 inherit l4t_bsp
 
